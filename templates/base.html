@@ -1,0 +1,22 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{% block title %}Murari Travels{% endblock %}</title>
+	<meta name="description" content="{% block description %}Handcrafted tours across India and the world.{% endblock %}">
+	<link rel="stylesheet" href="{% static 'css/app.css' %}">
+	<script src="{% static 'vendor/htmx-2.0.11.min.js' %}" defer></script>
+	<script src="{% static 'vendor/alpine-3.17.6.min.js' %}" defer></script>
+</head>
+<body class="flex min-h-screen flex-col bg-white text-slate-900 antialiased" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+	{% include 'partials/header.html' %}
+
+	<main class="flex-1">
+		{% block content %}{% endblock %}
+	</main>
+
+	{% include 'partials/footer.html' %}
+</body>
+</html>
