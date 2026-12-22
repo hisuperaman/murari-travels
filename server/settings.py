@@ -26,6 +26,7 @@ INSTALLED_APPS = [
 	'whitenoise.runserver_nostatic',
 	'django.contrib.staticfiles',
 	'django_tailwind_cli',
+	'lucide',
 
 	# user-defined apps
 	'iam',
@@ -57,6 +58,7 @@ TEMPLATES = [
 				'django.template.context_processors.request',
 				'django.contrib.auth.context_processors.auth',
 				'django.contrib.messages.context_processors.messages',
+				'server.context_processors.contact',
 			],
 		},
 	},
@@ -91,6 +93,7 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = 'en-in'
 TIME_ZONE = 'Asia/Kolkata'
 USE_I18N = True
+FORMAT_MODULE_PATH = 'server.formats'
 USE_TZ = True
 
 # Static files

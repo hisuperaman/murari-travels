@@ -1,7 +1,23 @@
 {% extends 'base.html' %}
+{% load static %}
 
-{% block title %}Murari Travels | Tour packages across India and the world{% endblock %}
+{% block title %}Murari Travels | Himachal, India and international tour packages{% endblock %}
+{% block description %}Tour packages from a travel agency in Sundernagar, Himachal Pradesh. Manali and Shimla from ₹6,599 per person, plus Goa, Bali, Dubai, Europe and more.{% endblock %}
+
+{% block header %}{% include 'partials/header.html' with over_photo=True %}{% endblock %}
+
+{% block scripts %}
+	<script src="{% static 'website/js/dropdown.js' %}" defer></script>
+	<script src="{% static 'website/js/trip_planner.js' %}" defer></script>
+	<script src="{% static 'website/js/contact_form.js' %}" defer></script>
+	<script src="{% static 'website/js/date_picker.js' %}" defer></script>
+{% endblock %}
 
 {% block content %}
-	<h1>Murari Travels</h1>
+	{% include 'website/partials/hero.html' %}
+	{% include 'website/partials/package_row.html' with id='india' title='Trips in India' intro='From a weekend in the hills to ten days across Himachal.' packages=india_packages background='bg-page' %}
+	{% include 'website/partials/promos.html' %}
+	{% include 'website/partials/package_row.html' with id='abroad' title='Trips abroad' intro='Six countries, one team planning it with you.' packages=abroad_packages background='bg-page' %}
+	{% include 'website/partials/reviews.html' %}
+	{% include 'website/partials/contact.html' %}
 {% endblock %}

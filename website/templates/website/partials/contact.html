@@ -1,0 +1,15 @@
+{% load static %}
+<section id="contact" class="bg-tint px-3 pb-20 lg:px-10">
+	<div class="relative mx-auto flex min-h-[34rem] max-w-[85rem] items-center overflow-hidden rounded-3xl p-4 shadow-float sm:p-10 lg:rounded-[2.5rem] lg:p-16">
+		<img src="{% static 'website/images/beach.webp' %}" alt="" width="1800" height="900" loading="lazy" class="absolute inset-0 size-full object-cover">
+		<div class="relative max-w-xl rounded-3xl border border-white/60 bg-glass/85 dark:border-white/15 p-7 shadow-float backdrop-blur-xl sm:p-10">
+			<h2 class="text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">Tell us your dates. We'll plan the rest.</h2>
+			<p class="mt-4 text-xl leading-relaxed">Send a message and we'll reply with a custom itinerary within 24 hours.</p>
+			<div class="mt-7 flex flex-wrap gap-3 font-bold">
+				<a href="{{ contact.whatsapp_url }}?text={{ "Hi, I'd like to plan a trip."|urlencode }}" target="_blank" rel="noopener" class="flex h-14 items-center gap-2 rounded-full bg-marigold-400 text-pine-950 px-7 hover:bg-marigold-300">{% include 'partials/icon.html' with name='message-circle-more' size='size-6' %}WhatsApp us</a>
+				<a href="tel:{{ contact.phone_link }}" class="whitespace-nowrap max-sm:px-4 flex h-14 items-center gap-2 rounded-full bg-solid px-7 text-white hover:bg-solid-hover">{% include 'partials/icon.html' with name='phone' size='size-6' %}{{ contact.phone }}</a>
+			</div>
+			<p class="mt-6 text-base">Already travelling with us? Phone and WhatsApp are answered 24/7.</p>
+		</div>
+	</div>
+</section>

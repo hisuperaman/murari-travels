@@ -1,0 +1,36 @@
+{% load static %}
+<section class="-mt-20">
+	<div class="relative">
+		<div class="relative overflow-hidden bg-sky-manali">
+			<img src="{% static 'website/images/hero-sky.webp' %}" alt="Snowy forest ridge above the clouds in Himachal" width="2000" height="1200" fetchpriority="high" class="absolute inset-0 size-full object-cover object-top">
+
+			<svg viewBox="0 0 1360 640" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 size-full" aria-hidden="true">
+				<defs>
+					<linearGradient id="hero-shape" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#fff" stop-opacity="0.12"/>
+						<stop offset="1" stop-color="#fff" stop-opacity="0.6"/>
+					</linearGradient>
+				</defs>
+				<g fill="url(#hero-shape)">
+					<path d="M20 600L105 40H205L235 330L370 40H480L395 600H285L330 270L220 520H165L135 250L105 600Z"/>
+					<path d="M975 40H1330L1315 145H1190L1120 600H1000L1070 145H960Z"/>
+				</g>
+			</svg>
+
+			<img src="{% static 'website/images/hero-ridge.webp' %}" alt="" width="2000" height="1200" class="absolute inset-0 size-full object-cover object-top">
+			<div class="absolute inset-0 bg-linear-to-b from-pine-950/50 via-pine-950/20 to-transparent"></div>
+
+			<div class="relative mx-auto grid max-w-6xl gap-8 px-3 pb-60 pt-28 lg:min-h-[45rem] lg:grid-cols-[1fr_21rem] lg:items-center lg:gap-12 lg:pb-44">
+				<div class="px-2 text-white max-lg:text-center">
+					<h1 class="text-[2.6rem] font-bold leading-[1.02] tracking-tight drop-shadow-lg sm:text-6xl xl:text-7xl">Himachal, planned by people who live here</h1>
+					<p class="mt-5 text-lg font-medium drop-shadow-md max-lg:mx-auto sm:text-xl lg:max-w-lg">Mountain trips from our office in Sundernagar, and holidays across India and abroad.</p>
+				</div>
+				<div class="w-full max-lg:mx-auto max-lg:max-w-xl">{% include 'website/partials/contact_form.html' %}</div>
+			</div>
+		</div>
+
+		<div class="relative z-10 mx-auto -mt-52 max-w-6xl px-3 lg:-mt-36">
+			{% include 'website/partials/trip_planner.html' %}
+		</div>
+	</div>
+</section>

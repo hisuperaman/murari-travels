@@ -1,0 +1,27 @@
+{% load static %}
+{% with enquiry='Hi, I want to know more about this package: '|add:package.name %}
+	<a
+		href="{{ contact.whatsapp_url }}?text={{ enquiry|urlencode }}" target="_blank" rel="noopener"
+		data-package="{{ package.name }}" data-enquiry="{{ enquiry }}" @click="$store.trip.addDetailsTo($el)"
+		:class="$store.trip.match === $el.dataset.package && 'ring-4 ring-marigold-400'"
+		class="group flex h-full flex-col overflow-hidden rounded-3xl bg-surface shadow-card duration-300 hover:shadow-float motion-safe:transition motion-safe:hover:-translate-y-1.5"
+	>
+		<div class="relative overflow-hidden">
+			<img src="{% static package.image %}" alt="{{ package.image_alt }}" width="600" height="750" loading="lazy" class="aspect-[4/3.4] w-full object-cover duration-700 motion-safe:transition-transform motion-safe:group-hover:scale-105">
+			<p class="absolute left-3 top-3 rounded-full bg-surface px-3.5 pb-1 pt-1.5 text-base font-semibold leading-snug shadow-card">{{ package.nights }} nights, {{ package.days }} days</p>
+		</div>
+		<div class="flex flex-1 flex-col p-5">
+			<h3 class="text-2xl font-bold leading-tight tracking-tight">{{ package.name }}</h3>
+			<p class="mt-1.5 text-base leading-snug text-accent">{{ package.places }}</p>
+			<ul class="mb-5 mt-4 space-y-1.5 text-base leading-snug">
+				{% for highlight in package.highlights %}
+					<li class="flex gap-2"><span class="text-accent">{% include 'partials/icon.html' with name='check' %}</span>{{ highlight }}</li>
+				{% endfor %}
+			</ul>
+			<div class="mt-auto flex items-end justify-between gap-2 border-t border-line pt-4">
+				<p class="leading-none"><span class="block text-2xl font-bold"><span class="sr-only">From </span>₹{{ package.price|floatformat:'0g' }}</span><span class="text-base">per person</span></p>
+				<span class="rounded-full bg-tint px-4 pb-2 pt-2.5 text-base font-semibold leading-none text-accent group-hover:bg-solid group-hover:text-white">Enquire</span>
+			</div>
+		</div>
+	</a>
+{% endwith %}

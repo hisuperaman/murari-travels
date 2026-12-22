@@ -1,0 +1,16 @@
+<form
+	action="{{ contact.whatsapp_url }}" method="get" target="_blank" rel="noopener" aria-labelledby="contact-form-title"
+	x-data="contactForm"
+	class="rounded-3xl border border-white/50 bg-white/15 dark:border-white/15 dark:bg-pine-950/50 p-5 text-white shadow-float backdrop-blur-md"
+>
+	<h2 id="contact-form-title" class="px-1 text-2xl font-bold tracking-tight drop-shadow-md">Send us a message</h2>
+	<p class="mt-0.5 px-1 text-base font-medium drop-shadow-md">Get a reply from us within 24 hours.</p>
+	<input type="hidden" name="text" value="Hi, I'd like to plan a trip." :value="enquiry">
+
+	{% include 'website/partials/contact_field.html' with field='name' type='text' autocomplete='name' label='Your name' pattern='.*\S.*' error='Enter your name.' %}
+	{% include 'website/partials/contact_field.html' with field='phone' type='tel' autocomplete='tel' label='Contact number' pattern='\+?([ \-]*[0-9]){10,15} *' error='Enter at least 10 digits.' %}
+	{% include 'website/partials/contact_field.html' with field='email' type='email' autocomplete='email' label='Email (optional)' optional=True error='Enter a full email, like name@example.com.' %}
+	{% include 'website/partials/contact_field.html' with field='message' label='Where to, and when?' error='Tell us about your trip.' multiline=True %}
+
+	<button type="submit" class="mt-2.5 h-11 w-full cursor-pointer rounded-full bg-marigold-400 text-lg font-bold text-pine-950 shadow-sm hover:bg-marigold-300">Submit</button>
+</form>

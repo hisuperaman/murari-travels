@@ -6,17 +6,25 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{% block title %}Murari Travels{% endblock %}</title>
 	<meta name="description" content="{% block description %}Handcrafted tours across India and the world.{% endblock %}">
+	<link rel="icon" href="{% static 'images/favicon.png' %}" sizes="48x48">
+	<link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+	<link rel="preload" href="{% static 'fonts/anek-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+	<script src="{% static 'js/theme.js' %}"></script>
 	<link rel="stylesheet" href="{% static 'css/app.css' %}">
 	<script src="{% static 'vendor/htmx-2.0.11.min.js' %}" defer></script>
+	{% block scripts %}{% endblock %}
 	<script src="{% static 'vendor/alpine-3.17.6.min.js' %}" defer></script>
 </head>
-<body class="flex min-h-screen flex-col bg-white text-slate-900 antialiased" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
-	{% include 'partials/header.html' %}
+<body class="flex min-h-screen flex-col bg-page text-lg text-ink antialiased" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+	<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-4 focus:py-2">Skip to content</a>
+	{% block header %}{% include 'partials/header.html' %}{% endblock %}
 
-	<main class="flex-1">
+	<main id="main" class="flex-1">
 		{% block content %}{% endblock %}
 	</main>
 
 	{% include 'partials/footer.html' %}
+	{% include 'partials/chat_button.html' %}
 </body>
 </html>

@@ -1,0 +1,19 @@
+<div class="mt-2.5">
+	<label for="contact-{{ field }}" class="sr-only">{{ label }}</label>
+	{% if multiline %}
+		<textarea
+			id="contact-{{ field }}" x-model="{{ field }}" required maxlength="500" rows="2" placeholder="{{ label }}"
+			aria-describedby="contact-{{ field }}-error" :aria-invalid="Boolean(errors.{{ field }})"
+			@invalid.prevent="reject('{{ field }}', '{{ error }}')" @input="errors.{{ field }} = ''"
+			class="block w-full field resize-none rounded-3xl px-5 py-2.5 placeholder:text-ink-soft"
+		></textarea>
+	{% else %}
+		<input
+			id="contact-{{ field }}" type="{{ type }}" x-model="{{ field }}" {% if not optional %}required{% endif %} {% if pattern %}pattern="{{ pattern }}"{% endif %} maxlength="80" autocomplete="{{ autocomplete }}" placeholder="{{ label }}"
+			aria-describedby="contact-{{ field }}-error" :aria-invalid="Boolean(errors.{{ field }})"
+			@invalid.prevent="reject('{{ field }}', '{{ error }}')" @input="errors.{{ field }} = ''"
+			class="block h-11 field w-full rounded-full px-5 placeholder:text-ink-soft"
+		>
+	{% endif %}
+	<p id="contact-{{ field }}-error" x-show="errors.{{ field }}" x-cloak x-text="errors.{{ field }}" class="mt-1 px-5 text-base font-semibold text-white drop-shadow-md"></p>
+</div>
