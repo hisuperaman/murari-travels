@@ -1,0 +1,14 @@
+{% load socialaccount %}
+{% get_providers as providers %}
+{% if providers %}
+	{% for provider in providers %}
+		<form method="post" action="{% provider_login_url provider process='login' %}" class="mt-6">
+			{% csrf_token %}
+			<button type="submit" class="flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-full border border-line bg-surface font-semibold hover:bg-tint">
+				{% if provider.id == 'google' %}{% include 'partials/google_logo.html' %}{% endif %}
+				Continue with {{ provider.name }}
+			</button>
+		</form>
+	{% endfor %}
+	<div class="mt-6 flex items-center gap-4 text-base text-ink-soft before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">or use your email</div>
+{% endif %}

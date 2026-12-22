@@ -1,0 +1,20 @@
+{% extends 'account/base_entrance.html' %}
+{% load allauth account %}
+
+{% block head_title %}Sign in{% endblock %}
+{% block description %}Sign in to your Murari Travels account with Google or your email address.{% endblock %}
+
+{% block content %}
+	{% element h1 %}Welcome back{% endelement %}
+	{% element p %}New here? <a href="{{ signup_url }}">Create an account</a>{% endelement %}
+	{% include 'socialaccount/snippets/login.html' %}
+	{% url 'account_login' as action_url %}
+	{% element form method='post' action=action_url %}
+		{% slot body %}
+			{% csrf_token %}
+			{{ redirect_field }}
+			{% element fields form=form %}{% endelement %}
+		{% endslot %}
+		{% slot actions %}{% element button type='submit' %}Sign in{% endelement %}{% endslot %}
+	{% endelement %}
+{% endblock %}

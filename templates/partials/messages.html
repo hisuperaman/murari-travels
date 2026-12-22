@@ -1,0 +1,8 @@
+<div role="status" class="fixed bottom-5 left-4 right-24 z-40 grid gap-2 sm:right-auto sm:w-96">
+	{% for message in messages %}
+		<div x-data="{ open: true }" x-init="setTimeout(() => open = false, 6000)" x-show="open" class="flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface py-2 pl-5 pr-2 text-base font-semibold text-ink shadow-float">
+			<span class="min-w-0 break-words">{{ message }}</span>
+			<button type="button" @click="open = false" aria-label="Dismiss" class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-tint">{% include 'partials/icon.html' with name='x' %}</button>
+		</div>
+	{% endfor %}
+</div>

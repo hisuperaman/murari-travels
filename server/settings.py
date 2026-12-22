@@ -27,6 +27,10 @@ INSTALLED_APPS = [
 	'django.contrib.staticfiles',
 	'django_tailwind_cli',
 	'lucide',
+	'allauth',
+	'allauth.account',
+	'allauth.socialaccount',
+	'allauth.socialaccount.providers.google',
 
 	# user-defined apps
 	'iam',
@@ -42,6 +46,7 @@ MIDDLEWARE = [
 	'django.contrib.auth.middleware.AuthenticationMiddleware',
 	'django.contrib.messages.middleware.MessageMiddleware',
 	'django.middleware.clickjacking.XFrameOptionsMiddleware',
+	'allauth.account.middleware.AccountMiddleware',
 ]
 
 ROOT_URLCONF = 'server.urls'
@@ -81,12 +86,67 @@ DATABASES = {
 
 AUTH_USER_MODEL = 'iam.User'
 
+AUTHENTICATION_BACKENDS = [
+	'django.contrib.auth.backends.ModelBackend',
+	'allauth.account.auth_backends.AuthenticationBackend',
+]
+
+LOGIN_URL = 'account_login'
+LOGIN_REDIRECT_URL = 'website:home'
+LOGOUT_REDIRECT_URL = 'website:home'
+
 AUTH_PASSWORD_VALIDATORS = [
 	{'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
 	{'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
 	{'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
 	{'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
+
+ACCOUNT_ADAPTER = 'iam.adapters.AccountAdapter'
+ACCOUNT_FORMS = {'signup': 'iam.forms.SignupForm'}
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None
+ACCOUNT_LOGIN_METHODS = {'email'}
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'password1*']
+ACCOUNT_SESSION_REMEMBER = True
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True
+ACCOUNT_EMAIL_SUBJECT_PREFIX = ''
+ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http' if DEBUG else 'https'
+
+GOOGLE_CLIENT_ID = env('GOOGLE_CLIENT_ID', default='')
+
+# Google has already verified the address, so it can sign in to the account that uses it.
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+SOCIALACCOUNT_PROVIDERS = {
+	'google': {
+		'APPS': [{'client_id': GOOGLE_CLIENT_ID, 'secret': env('GOOGLE_CLIENT_SECRET')}] if GOOGLE_CLIENT_ID else [],
+		'AUTH_PARAMS': {'prompt': 'select_account'},
+		'OAUTH_PKCE_ENABLED': True,
+	},
+}
+
+# Email
+
+SMTP_USERNAME = env('EMAIL_HOST_USER', default='') if DEBUG else env('EMAIL_HOST_USER')
+DEFAULT_FROM_EMAIL = f'Murari Travels <{SMTP_USERNAME or "noreply@localhost"}>'
+
+if SMTP_USERNAME:
+	MAILERS = {
+		'default': {
+			'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+			'OPTIONS': {
+				'host': env('EMAIL_HOST', default='smtp.gmail.com'),
+				'port': 587,
+				'use_tls': True,
+				'username': SMTP_USERNAME,
+				'password': env('EMAIL_HOST_PASSWORD'),
+				'timeout': 30,
+			},
+		},
+	}
+else:
+	MAILERS = {'default': {'BACKEND': 'django.core.mail.backends.console.EmailBackend'}}
 
 # Internationalization
 
