@@ -22,6 +22,10 @@ class UserTest(TestCase):
 		with self.assertRaises(ValueError):
 			User.objects.create_user('')
 
+	def test_phone_must_be_digits(self):
+		with self.assertRaises(IntegrityError):
+			User.objects.create_user('asha@example.com', phone='call me')
+
 	def test_new_user_has_no_admin_access(self):
 		user = User.objects.create_user('asha@example.com')
 

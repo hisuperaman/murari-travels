@@ -1,0 +1,5 @@
+{% load allauth %}
+<label class="flex min-h-12 items-center gap-3">
+	<input type="{{ attrs.type }}" name="{{ attrs.name }}" value="{{ attrs.value|default_if_none:'' }}" {% if attrs.id %}id="{{ attrs.id }}"{% endif %} {% if attrs.checked %}checked{% endif %} {% if attrs.disabled %}disabled{% endif %} class="size-5 shrink-0 accent-pine-500">
+	<span class="flex min-w-0 flex-wrap items-center gap-2 break-all">{% slot label %}{% endslot %}</span>
+</label>

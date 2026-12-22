@@ -1,0 +1,7 @@
+{% for error in attrs.form.non_field_errors %}
+	<p role="alert" class="mb-4 rounded-2xl bg-red-50 px-5 py-3 text-base font-semibold text-red-800 dark:bg-red-950 dark:text-red-200">{{ error }}</p>
+{% endfor %}
+{% for field in attrs.form.hidden_fields %}{{ field }}{% endfor %}
+<div class="grid gap-4">
+	{% for field in attrs.form.visible_fields %}{% include 'partials/form_field.html' %}{% endfor %}
+</div>

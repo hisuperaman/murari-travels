@@ -1,0 +1,9 @@
+{% extends 'socialaccount/base_entrance.html' %}
+{% load allauth %}
+
+{% block head_title %}Sign in failed{% endblock %}
+
+{% block content %}
+	{% element h1 %}We couldn't sign you in{% endelement %}
+	{% element p %}Google didn't confirm your account. <a href="{% url 'account_login' %}">Try again</a>, or sign in with your email and password.{% endelement %}
+{% endblock %}

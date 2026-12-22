@@ -1,0 +1,5 @@
+{% load allauth %}
+<{% if attrs.href %}a href="{{ attrs.href }}"{% else %}button type="{{ attrs.type|default:'submit' }}"{% endif %}
+	{% if attrs.form %}form="{{ attrs.form }}"{% endif %} {% if attrs.id %}id="{{ attrs.id }}"{% endif %} {% if attrs.name %}name="{{ attrs.name }}"{% endif %} {% if attrs.value %}value="{{ attrs.value }}"{% endif %}
+	class="flex h-12 w-full cursor-pointer items-center justify-center rounded-full px-6 text-lg font-semibold {% if 'link' in attrs.tags or 'secondary' in attrs.tags or 'danger' in attrs.tags %}bg-tint hover:bg-line{% else %}bg-solid text-white hover:bg-solid-hover{% endif %}"
+>{% slot %}{% endslot %}</{% if attrs.href %}a{% else %}button{% endif %}>

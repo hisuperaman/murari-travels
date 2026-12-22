@@ -21,10 +21,11 @@
 	{% block header %}{% include 'partials/header.html' %}{% endblock %}
 
 	<main id="main" class="flex-1">
-		{% block content %}{% endblock %}
+		{% block main %}{% block content %}{% endblock %}{% endblock %}
 	</main>
 
 	{% include 'partials/footer.html' %}
 	{% include 'partials/chat_button.html' %}
+	{% if messages %}{% include 'partials/messages.html' %}{% endif %}
 </body>
 </html>

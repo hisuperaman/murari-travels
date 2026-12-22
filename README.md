@@ -29,6 +29,12 @@ RDS_DB_NAME=murari_travels
 # leave both empty to connect as your system user
 RDS_USERNAME=
 RDS_PASSWORD=
+# leave empty to hide the Google button
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# leave empty to print emails in the terminal (needs DEBUG=True)
+EMAIL_HOST_USER=
+EMAIL_HOST_PASSWORD=
 ```
 
 4. Create the database and apply migrations:
@@ -55,6 +61,20 @@ python manage.py tailwind runserver
 
 If you start the server from PyCharm, run `python manage.py tailwind watch` in a terminal beside it.
 
+### Google sign-in
+
+In the [Google Cloud console](https://console.cloud.google.com/apis/credentials), create an OAuth client ID of type "Web application" and copy its ID and secret into `.env`. Add this authorised redirect URI, and the same path on the live domain:
+
+```
+http://localhost:8000/account/google/login/callback/
+```
+
+### Email
+
+Emails are sent through `smtp.gmail.com`, so `EMAIL_HOST_PASSWORD` is a Gmail [app password](https://myaccount.google.com/apppasswords). Set `EMAIL_HOST` to use another provider.
+
+Without an account, emails print in the terminal. Long links there are split by a `=` at the end of a line: remove it and join the two lines before opening the link.
+
 ## Project Structure
 
 ```
@@ -65,6 +85,8 @@ website/                    # general pages, such as the homepage
 templates/                  # shared by the whole site
   base.html                 # page layout every page extends
   partials/                 # shared pieces of a page: header, footer
+  allauth/                  # look of every django-allauth page
+  account/, socialaccount/  # django-allauth pages with our own content
 static/vendor/              # HTMX and Alpine.js
 assets/css/app.css          # Tailwind source, built into static/css/app.css
 ```

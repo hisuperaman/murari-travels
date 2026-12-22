@@ -2,7 +2,7 @@
 <header class="pointer-events-none sticky top-0 z-40 h-20" x-data="{ floating: false }" x-init="floating = scrollY > 24" @scroll.window.passive="floating = scrollY > 24">
 	<div
 		class="pointer-events-auto mx-auto flex min-h-16 items-center justify-between gap-1.5 duration-300 ease-out motion-safe:transition-all sm:gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] {% if over_photo %}text-white{% endif %}"
-		:class="floating ? 'h-16 w-[calc(100%-1.5rem)] max-w-3xl translate-y-3 rounded-full bg-surface/85 pl-4 pr-2 text-ink! shadow-float backdrop-blur-xl' : 'h-20 w-full max-w-[90rem] px-4 lg:px-10 {% if not over_photo %}bg-tint{% endif %}'"
+		:class="floating ? 'h-16 w-[calc(100%-1.5rem)] max-w-4xl translate-y-3 rounded-full bg-surface/85 pl-4 pr-2 text-ink! shadow-float backdrop-blur-xl' : 'h-20 w-full max-w-[90rem] px-4 lg:px-10 {% if not over_photo %}bg-tint{% endif %}'"
 	>
 		<a href="{% url 'website:home' %}" class="flex shrink-0 items-center gap-3">
 			<img src="{% static 'images/logo.webp' %}" alt="" width="320" height="237" class="h-12 w-auto rounded-2xl {% if over_photo %}bg-white px-2 py-1{% endif %}" :class="floating && 'bg-transparent! px-0!'">
@@ -16,6 +16,7 @@
 
 		<div class="flex items-center gap-1 justify-self-end sm:gap-2">
 			<div class="max-sm:hidden">{% include 'partials/theme_toggle.html' %}</div>
+			<div class="max-sm:hidden">{% include 'partials/account_menu.html' %}</div>
 			<a href="{% url 'website:home' %}#planner-origin" class="flex h-12 items-center whitespace-nowrap rounded-full px-4 font-semibold sm:px-6 {% if over_photo %}bg-white text-pine-950{% else %}bg-solid text-white{% endif %}" :class="floating && 'bg-solid! text-white!'">Plan my trip</a>
 			<button type="button" @click="$refs.menu.showModal()" aria-label="Open menu" aria-haspopup="dialog" class="grid size-12 cursor-pointer place-items-center rounded-full hover:bg-current/10 sm:hidden">{% include 'partials/icon.html' with name='menu' size='size-7' %}</button>
 		</div>
