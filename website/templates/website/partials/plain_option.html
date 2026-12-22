@@ -1,0 +1,1 @@
+<div role="option" id="{{ id }}" data-value="{{ value }}" :aria-selected="value === $el.dataset.value" :data-active="activeId === $el.id" @click="choose($el)" @mousemove="activeId = $el.id" class="cursor-pointer rounded-2xl px-3 py-2.5 text-base font-semibold data-[active=true]:bg-tint aria-selected:text-accent">{{ text|default:value }}</div>

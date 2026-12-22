@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "141f217502599c5ed70ee85d08ae8ec3cb5eefa4a3c0dcb18c4e99420622e769"
+            "sha256": "9038fd1cc563f7592a1c4e3cc1e292ab109577a46e2e87e2086040cab6e2db9e"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -66,6 +66,15 @@
             "index": "pypi",
             "markers": "python_version >= '3.10'",
             "version": "==4.11.0"
+        },
+        "lucide": {
+            "hashes": [
+                "sha256:9386940c57a801d92d62a3805d3d584a9e6ca3a43d54765203d72acf8f4965d4",
+                "sha256:c2aa88a2bd7d99fcb56a9cdd4959cdf0c5ecd75f05d7ebbeb41010341639f449"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.8'",
+            "version": "==1.1.4"
         },
         "psycopg2-binary": {
             "hashes": [

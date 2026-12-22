@@ -1,0 +1,35 @@
+<section id="{{ id }}" class="{{ background }} overflow-x-clip py-20 lg:py-24">
+	<div
+		class="relative mx-auto max-w-7xl lg:px-8"
+		x-data="{
+			atStart: true,
+			atEnd: false,
+			update() {
+				const row = this.$refs.row;
+				this.atStart = row.scrollLeft < 8;
+				this.atEnd = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
+			},
+			move(direction) {
+				this.$refs.row.scrollBy({ left: direction * this.$refs.row.clientWidth * 0.75, behavior: 'smooth' });
+			},
+		}"
+		x-init="$nextTick(() => update())"
+		@resize.window="update()"
+	>
+		<div class="px-5 text-center lg:px-0">
+			<h2 class="text-4xl font-bold tracking-tight sm:text-5xl">{{ title }}</h2>
+			<p class="mx-auto mt-3 max-w-xl text-ink-soft">{{ intro }}</p>
+		</div>
+
+		<ul x-ref="row" @scroll.passive="update()" class="relative mt-6 flex snap-x scroll-px-5 gap-5 overflow-x-auto px-5 pb-10 pt-4 [scrollbar-width:none] motion-safe:scroll-smooth lg:-mx-1 lg:scroll-px-1 lg:px-1">
+			{% for package in packages %}
+				<li class="w-72 shrink-0 snap-start lg:w-[calc((100%-3.75rem)/4)]">{% include 'website/partials/package_card.html' %}</li>
+			{% endfor %}
+		</ul>
+
+		<div class="hidden justify-center gap-3 sm:flex">
+			<button type="button" aria-label="Previous trips" @click="move(-1)" :disabled="atStart" class="grid size-12 place-items-center rounded-full bg-surface text-accent shadow-card hover:bg-solid hover:text-white disabled:pointer-events-none disabled:opacity-40">{% include 'partials/icon.html' with name='chevron-left' size='size-6' %}</button>
+			<button type="button" aria-label="More trips" @click="move(1)" :disabled="atEnd" class="grid size-12 place-items-center rounded-full bg-surface text-accent shadow-card hover:bg-solid hover:text-white disabled:pointer-events-none disabled:opacity-40">{% include 'partials/icon.html' with name='chevron-right' size='size-6' %}</button>
+		</div>
+	</div>
+</section>

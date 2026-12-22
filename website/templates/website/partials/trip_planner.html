@@ -1,0 +1,48 @@
+<form
+	action="{{ contact.whatsapp_url }}" method="get" target="_blank" rel="noopener"
+	x-data="tripPlanner" @submit="search"
+	class="rounded-3xl border border-white/60 bg-glass/75 dark:border-white/15 p-4 shadow-float backdrop-blur-xl sm:p-6"
+>
+	<input type="hidden" name="text" value="Hi, I'd like to plan a trip." :value="message">
+
+	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1.15fr_1.15fr_auto]">
+		<div x-data="dropdown" x-modelable="value" x-model="origin" @click.outside="open = false" class="relative">
+			{% include 'website/partials/dropdown_trigger.html' with id='planner-origin' label='From' empty='Your city' icon='house' %}
+			<div x-ref="panel" x-show="open" x-cloak x-transition.origin.top.duration.150ms class="absolute inset-x-0 top-full z-20 mt-2 scroll-mb-4 overflow-hidden rounded-3xl bg-surface shadow-float">
+				<div x-ref="list" id="planner-origin-list" role="listbox" aria-label="From" class="max-h-80 overflow-y-auto overscroll-contain p-2">
+					{% include 'website/partials/plain_option.html' with id='origin-any' value='' text='Another city' %}
+					{% for city in departure_cities %}
+						{% include 'website/partials/plain_option.html' with id='origin-'|add:city value=city %}
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+
+		<div x-data="dropdown" x-modelable="value" x-model="destination" @click.outside="open = false" class="relative">
+			{% include 'website/partials/dropdown_trigger.html' with id='planner-destination' label='To' empty='Not sure yet' icon='map-pin' %}
+			<div x-ref="panel" x-show="open" x-cloak x-transition.origin.top.duration.150ms class="absolute inset-x-0 top-full z-20 mt-2 scroll-mb-4 overflow-hidden rounded-3xl bg-surface shadow-float sm:left-auto sm:w-96 lg:left-0 lg:right-auto">
+				<div x-ref="list" id="planner-destination-list" role="listbox" aria-label="To" class="max-h-88 overflow-y-auto overscroll-contain p-2">
+					{% include 'website/partials/plain_option.html' with id='destination-any' value='' text='Not sure yet' %}
+					{% include 'website/partials/destination_options.html' with heading='India' packages=india_packages prefix='india' %}
+					{% include 'website/partials/destination_options.html' with heading='Abroad' packages=abroad_packages prefix='abroad' %}
+					<div role="group" aria-label="Somewhere else">
+						<p class="px-3 pb-1 pt-4 text-base font-medium text-accent" aria-hidden="true">Somewhere else</p>
+						{% for destination in other_destinations %}
+							{% include 'website/partials/plain_option.html' with id='destination-'|add:destination value=destination %}
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+		</div>
+
+		{% include 'website/partials/date_picker.html' %}
+
+		<div role="group" aria-label="Travellers" class="flex h-16 items-center justify-between gap-2 rounded-3xl bg-surface px-3 shadow-sm">
+			<button type="button" aria-label="Fewer travellers" @click="travellers--" :disabled="travellers === 1" class="grid size-11 cursor-pointer place-items-center rounded-full bg-tint hover:bg-line disabled:pointer-events-none disabled:opacity-40">{% include 'partials/icon.html' with name='minus' %}</button>
+			<span class="min-w-20 text-center text-base leading-snug"><span class="block font-semibold">Travellers</span><span x-text="travellers" aria-live="polite">2</span></span>
+			<button type="button" aria-label="More travellers" @click="travellers++" class="grid size-11 cursor-pointer place-items-center rounded-full bg-tint hover:bg-line">{% include 'partials/icon.html' with name='plus' %}</button>
+		</div>
+	</div>
+
+	<button type="submit" class="mt-3 h-14 w-full cursor-pointer rounded-full bg-marigold-400 text-pine-950 text-xl font-bold shadow-sm hover:bg-marigold-300" x-text="destination && !packageCard() ? `Ask us about ${destination}` : 'Search trips'">Search trips</button>
+</form>

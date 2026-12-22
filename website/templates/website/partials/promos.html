@@ -1,0 +1,34 @@
+{% load static %}
+<section id="offers" class="bg-tint py-20 lg:py-24">
+	<h2 class="px-5 text-center text-4xl font-bold tracking-tight sm:text-5xl">Special offers</h2>
+	<div class="mx-auto mt-10 grid max-w-7xl gap-6 px-5 md:grid-cols-3 lg:px-8">
+		{% with manali=india_packages.0 shimla=india_packages.1 %}
+			<a href="{{ contact.whatsapp_url }}?text={{ "Hi, I want to know more about the Manali short break."|urlencode }}" target="_blank" rel="noopener" class="group relative flex h-[33rem] flex-col items-start overflow-hidden rounded-3xl bg-sky-manali p-7 md:max-lg:p-5 text-white shadow-card transition-shadow hover:shadow-float">
+				<img src="{% static 'website/images/promo-manali.webp' %}" alt="" width="860" height="760" loading="lazy" class="absolute inset-x-0 bottom-0 h-[72%] w-full object-cover mask-t-from-65% duration-700 motion-safe:transition-transform motion-safe:group-hover:scale-105">
+				<div class="absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-pine-950/45 to-transparent"></div>
+				<p class="relative font-medium">{{ manali.nights }} nights, {{ manali.days }} days</p>
+				<h3 class="relative mt-1 text-4xl md:max-lg:text-3xl font-bold leading-[1.05] tracking-tight">A weekend in Manali from ₹{{ manali.price|floatformat:'0g' }}</h3>
+				<span class="relative mt-5 flex items-center gap-1 rounded-full bg-white px-5 py-2.5 font-semibold whitespace-nowrap text-pine-950">Ask for details {% include 'partials/icon.html' with name='chevron-right' %}</span>
+			</a>
+
+			<a href="#abroad" class="group relative flex h-[33rem] flex-col items-center overflow-hidden rounded-3xl bg-linear-to-b from-marigold-100 to-marigold-400 text-pine-950 p-7 md:max-lg:p-5 text-center shadow-card transition-shadow hover:shadow-float">
+				<p class="font-medium">Bali, Dubai, Italy, Japan and more</p>
+				<h3 class="mt-1 text-4xl md:max-lg:text-3xl font-bold leading-[1.05] tracking-tight">Go <span class="inline-block -rotate-2 rounded-lg bg-pine-900 px-2.5 pb-0.5 pt-1.5 text-white">abroad</span> from ₹{{ abroad_packages.0.price|floatformat:'0g' }}</h3>
+				<span class="mt-5 flex items-center gap-1 rounded-full bg-white px-5 py-2.5 font-semibold whitespace-nowrap">See the trips {% include 'partials/icon.html' with name='chevron-right' %}</span>
+				<div class="absolute inset-x-0 bottom-0 h-72" aria-hidden="true">
+					<img src="{% static 'website/images/dubai.webp' %}" alt="" width="600" height="750" loading="lazy" class="absolute left-[6%] top-8 w-[46%] -rotate-12 rounded-2xl border-[6px] border-white shadow-float duration-500 motion-safe:transition-transform motion-safe:group-hover:-translate-x-2">
+					<img src="{% static 'website/images/italy.webp' %}" alt="" width="600" height="750" loading="lazy" class="absolute right-[6%] top-10 w-[46%] rotate-12 rounded-2xl border-[6px] border-white shadow-float duration-500 motion-safe:transition-transform motion-safe:group-hover:translate-x-2">
+					<img src="{% static 'website/images/bali.webp' %}" alt="" width="600" height="750" loading="lazy" class="absolute left-[25%] top-0 w-1/2 rotate-2 rounded-2xl border-[6px] border-white shadow-float duration-500 motion-safe:transition-transform motion-safe:group-hover:-translate-y-3">
+				</div>
+			</a>
+
+			<a href="{{ contact.whatsapp_url }}?text={{ "Hi, I want to know more about the Shimla and Manali trip."|urlencode }}" target="_blank" rel="noopener" class="group relative flex h-[33rem] flex-col items-start overflow-hidden rounded-3xl bg-sky-shimla p-7 md:max-lg:p-5 text-white shadow-card transition-shadow hover:shadow-float">
+				<img src="{% static 'website/images/promo-shimla.webp' %}" alt="" width="860" height="760" loading="lazy" class="absolute inset-x-0 bottom-0 h-[72%] w-full object-cover mask-t-from-65% duration-700 motion-safe:transition-transform motion-safe:group-hover:scale-105">
+				<div class="absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-pine-950/45 to-transparent"></div>
+				<p class="relative font-medium">{{ shimla.nights }} nights, {{ shimla.days }} days</p>
+				<h3 class="relative mt-1 text-4xl md:max-lg:text-3xl font-bold leading-[1.05] tracking-tight">Shimla and Manali from ₹{{ shimla.price|floatformat:'0g' }}</h3>
+				<span class="relative mt-5 flex items-center gap-1 rounded-full bg-white px-5 py-2.5 font-semibold whitespace-nowrap text-pine-950">Ask for details {% include 'partials/icon.html' with name='chevron-right' %}</span>
+			</a>
+		{% endwith %}
+	</div>
+</section>

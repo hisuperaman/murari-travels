@@ -1,0 +1,16 @@
+<section id="reviews" class="bg-tint py-20 lg:py-28">
+	<div class="mx-auto max-w-7xl px-5 lg:px-8">
+		<h2 class="text-center text-4xl font-bold tracking-tight sm:text-5xl">From people who travelled with us</h2>
+		<div class="mt-12 grid gap-6 lg:grid-cols-3">
+			{% for review in reviews %}
+				<figure class="flex flex-col justify-between gap-8 rounded-3xl p-8 {% if forloop.counter == 2 %}bg-solid text-white shadow-float lg:-translate-y-4{% else %}bg-surface shadow-card{% endif %}">
+					<blockquote class="text-2xl font-medium leading-snug">“{{ review.quote }}”</blockquote>
+					<figcaption>
+						<span class="block font-bold">{{ review.name }}</span>
+						{% if review.trip %}<span class="text-base">{{ review.trip }}</span>{% endif %}
+					</figcaption>
+				</figure>
+			{% endfor %}
+		</div>
+	</div>
+</section>
